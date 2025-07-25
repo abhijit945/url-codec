@@ -9,6 +9,7 @@ import {
 import { Label } from '@/components/ui/label';
 import { Code, Copy, RotateCcw } from 'lucide-react';
 import { useState } from 'react';
+import { ModeToggle } from '@/components/mode-toggle';
 
 function App() {
     const [input, setInput] = useState('');
@@ -56,20 +57,26 @@ function App() {
                     <div className='absolute -bottom-8 left-1/3 w-96 h-96 bg-orange-500/30 rounded-full mix-blend-multiply filter blur-xl animate-blob animation-delay-4000 drop-shadow-lg'></div>
                 </div>
                 <div className='relative z-10 px-4 py-6'>
-                    <div className='w-full max-w-7xl mx-auto text-center'>
-                        <h1 className='text-3xl font-bold bg-gradient-to-r from-cyan-600 via-teal-600 to-orange-600 bg-clip-text text-transparent'>
-                            URL Codec
-                        </h1>
+                    <div className='w-full max-w-7xl mx-auto'>
+                        <div className='flex items-center justify-between'>
+                            <div className='flex-1'></div>
+                            <h1 className='text-3xl font-bold bg-gradient-to-r from-cyan-600 via-teal-600 to-orange-600 bg-clip-text text-transparent'>
+                                URL Codec
+                            </h1>
+                            <div className='flex-1 flex justify-end'>
+                                <ModeToggle />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </header>
 
-            <div className='w-full max-w-7xl mx-auto p-4 lg:p-6'>
+            <main className='w-full max-w-7xl mx-auto p-4 lg:p-6'>
                 {/* Main Tool Section */}
-                <div className='max-w-4xl mx-auto mb-12'>
+                <section className='max-w-4xl mx-auto mb-12' aria-labelledby='tool-heading'>
                     <Card>
                         <CardHeader>
-                            <CardTitle>URL Encoder/Decoder</CardTitle>
+                            <CardTitle id="tool-heading">URL Encoder/Decoder</CardTitle>
                             <CardDescription>
                                 Enter text or URL to encode/decode, then see the
                                 result below
@@ -84,7 +91,11 @@ function App() {
                                     onChange={(e) => setInput(e.target.value)}
                                     placeholder='Enter your text or URL here...'
                                     className='w-full min-h-[200px] p-3 border border-input bg-background text-foreground rounded-md resize-none focus:outline-none focus:ring-2 focus:ring-ring'
+                                    aria-describedby='input-description'
                                 />
+                                <p id='input-description' className='sr-only'>
+                                    Enter the text or URL you want to encode or decode
+                                </p>
                             </div>
 
                             <div className='flex gap-2'>
@@ -110,7 +121,11 @@ function App() {
                                     readOnly
                                     placeholder='Result will appear here...'
                                     className='w-full min-h-[200px] p-3 border border-input bg-muted text-foreground rounded-md resize-none focus:outline-none'
+                                    aria-describedby='output-description'
                                 />
+                                <p id='output-description' className='sr-only'>
+                                    The encoded or decoded result will appear here
+                                </p>
                             </div>
 
                             <div className='flex gap-2'>
@@ -133,11 +148,11 @@ function App() {
                             </div>
                         </CardContent>
                     </Card>
-                </div>
+                </section>
 
                 {/* Examples Section */}
-                <div className='mb-8'>
-                    <h2 className='text-2xl lg:text-3xl font-bold mb-6 text-center'>
+                <section className='mb-8' aria-labelledby='examples-heading'>
+                    <h2 id="examples-heading" className='text-2xl lg:text-3xl font-bold mb-6 text-center'>
                         Examples
                     </h2>
                     <div className='grid gap-6 md:grid-cols-2 max-w-5xl mx-auto'>
@@ -196,8 +211,8 @@ function App() {
                             </CardContent>
                         </Card>
                     </div>
-                </div>
-            </div>
+                </section>
+            </main>
         </div>
     );
 }

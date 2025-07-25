@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://url-codec.vercel.app/sitemap.xml
+
+# Allow search engines to index all content
+Disallow: 
+
+# No crawl delay specified - allow normal crawling
